@@ -22,7 +22,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { multiSessionPlugin } from "@better-auth-ui/core/plugins/multi-session"
 import { cn } from "cn"
 export type ManageAccountProps = {
-  deviceSession?: ListDeviceSession | null
+  deviceSession?: ListDeviceSession | null | undefined
   isPending?: boolean
 }
 /**

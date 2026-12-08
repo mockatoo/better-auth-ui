@@ -147,7 +147,7 @@ export function OrganizationMembers({
   const { data: membersData, isPending: membersPending } =
     useListOrganizationMembers(authClient, {
       enabled: !paged || tableState.ready,
-      placeholderData: paged ? keepPreviousData : undefined,
+      ...(paged && { placeholderData: keepPreviousData }),
       query: paged
         ? {
             limit: pagination.pageSize,
@@ -251,7 +251,7 @@ export function OrganizationMembers({
       manualFiltering: paged,
       manualPagination: paged,
       manualSorting: paged,
-      rowCount: paged ? total : undefined
+      ...(paged && { rowCount: total })
     },
     () => null
   )

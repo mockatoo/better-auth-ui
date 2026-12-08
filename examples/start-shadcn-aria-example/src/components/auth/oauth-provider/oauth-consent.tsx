@@ -63,7 +63,7 @@ export function OAuthConsent({ className, oauthQuery }: OAuthConsentProps) {
     query === undefined ? undefined : parseOAuthAuthorizationRequest(query)
   const publicClient = usePublicOAuthClient(oauthClient, request?.clientId, {
     enabled: Boolean(session && request?.clientId),
-    oauthQuery: query,
+    ...(query !== undefined && { oauthQuery: query }),
     retry: false,
     staleTime: 0,
     gcTime: 0
@@ -186,7 +186,9 @@ export function OAuthConsent({ className, oauthQuery }: OAuthConsentProps) {
                       scopeMetadata,
                       scope,
                       {
-                        clientId: request.clientId,
+                        ...(request.clientId !== undefined && {
+                          clientId: request.clientId
+                        }),
                         requestedScopes: request.scopes
                       }
                     )

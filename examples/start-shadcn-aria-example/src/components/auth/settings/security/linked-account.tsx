@@ -32,7 +32,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { cn } from "cn"
 import { ReauthenticationAction } from "../../reauthentication"
 export type LinkedAccountProps = {
-  account?: Account
+  account?: Account | undefined
   canUnlink?: boolean
   provider: AuthSocialProvider | (string & Record<never, never>)
 }

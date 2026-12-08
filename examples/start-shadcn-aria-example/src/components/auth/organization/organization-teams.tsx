@@ -89,7 +89,7 @@ export function OrganizationTeams() {
   const activeTeamId = (
     session?.session as
       | {
-          activeTeamId?: string | null
+          activeTeamId?: string | null | undefined
         }
       | undefined
   )?.activeTeamId
@@ -208,10 +208,10 @@ function TeamDialog({
   teamFields,
   teamLimitReached
 }: {
-  activeTeamId?: string | null
+  activeTeamId?: string | null | undefined
   allowRemovingAllTeams: boolean
   canListMembers: boolean
-  maximumMembersPerTeam?: number
+  maximumMembersPerTeam?: number | undefined
   onOpenChange: (open: boolean) => void
   open: boolean
   organizationId: string
@@ -222,7 +222,7 @@ function TeamDialog({
       email: string
     }
   }[]
-  team?: Team
+  team?: Team | undefined
   teamCount: number
   teamFields: AdditionalFields
   teamLimitReached: boolean

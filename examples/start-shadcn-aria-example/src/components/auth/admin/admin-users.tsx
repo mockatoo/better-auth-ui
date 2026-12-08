@@ -472,16 +472,12 @@ export function AdminUsers({
                       <TableRow
                         key={row.id}
                         id={user.id}
-                        className={
-                          canGet.data?.success ? "cursor-pointer" : undefined
-                        }
-                        onAction={
-                          canGet.data?.success
-                            ? () => {
-                                setSelectedUserId(user.id)
-                              }
-                            : undefined
-                        }
+                        {...(canGet.data?.success && {
+                          className: "cursor-pointer",
+                          onAction: () => {
+                            setSelectedUserId(user.id)
+                          }
+                        })}
                       >
                         <TableCell>
                           <div className="flex items-center gap-3">
@@ -597,7 +593,7 @@ function SortButton({
   sorted
 }: {
   children: React.ReactNode
-  onClick?: (event: unknown) => void
+  onClick?: ((event: unknown) => void) | undefined
   sorted: false | "asc" | "desc"
 }) {
   return (
@@ -960,7 +956,7 @@ function UserInspector({
   canGetUser: boolean
   open: boolean
   onOpenChange: (open: boolean) => void
-  userId?: string
+  userId?: string | undefined
 }) {
   const auth = useAuth<AdminAuthClient>()
   const config = useAuthPlugin(adminPlugin)
@@ -1023,7 +1019,11 @@ function UserInspector({
     { enabled: Boolean(userId) }
   )
   const targetIsAdmin = user
-    ? isAdminTarget(user, config.adminRoles, config.adminUserIds)
+    ? isAdminTarget(
+        { id: user.id, role: user.role ?? null },
+        config.adminRoles,
+        config.adminUserIds
+      )
     : false
   const canImpersonateAdmins = useAdminPermission(
     auth.authClient,
@@ -1878,7 +1878,7 @@ function PasswordDialog({
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
-  userId?: string
+  userId?: string | undefined
 }) {
   const auth = useAuth<AdminAuthClient>()
   const config = useAuthPlugin(adminPlugin)
