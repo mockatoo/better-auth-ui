@@ -24,7 +24,7 @@ import { useOrganizationRoleLabels } from "./role-picker"
 import { readAdditionalFieldValue } from "../../../lib/additional-field-value"
 export type OrganizationInvitationRowProps = {
   invitation: Invitation
-  visibleFields?: readonly string[]
+  visibleFields?: readonly string[] | undefined
 }
 export function OrganizationInvitationRow({
   invitation,
