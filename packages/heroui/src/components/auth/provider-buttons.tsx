@@ -3,8 +3,9 @@ import { useAuth } from "@better-auth-ui/react"
 import { cn } from "@heroui/react"
 import { useMemo, type JSX } from "react"
 import { ProviderButton } from "./provider-button"
+import { definedProps } from "../../lib/defined-props"
 export type ProviderButtonsProps = {
-  socialLayout?: SocialLayout
+  socialLayout?: SocialLayout | undefined
   view?: AuthView
 }
 
@@ -56,10 +57,12 @@ export function ProviderButtons({
                 ? "name"
                 : "icon"
           }
-          className={cn(
-            "w-full",
-            resolvedSocialLayout === "horizontal" && "flex-1"
-          )}
+          {...definedProps({
+            className: cn(
+              "w-full",
+              resolvedSocialLayout === "horizontal" && "flex-1"
+            )
+          })}
         />
       ))}
     </div>
