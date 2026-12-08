@@ -232,6 +232,6 @@ function transformPageTree(root: PageTree.Root): PageTree.Root {
   return {
     ...root,
     children: root.children.map(mapNode),
-    fallback: root.fallback ? transformPageTree(root.fallback) : undefined
+    ...(root.fallback && { fallback: transformPageTree(root.fallback) })
   }
 }
